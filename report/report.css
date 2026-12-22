@@ -1,0 +1,258 @@
+/* Stylesheet for the Project 1 report (used by pandoc --standalone --embed-resources). */
+
+:root {
+  --ink: #1c2430;
+  --muted: #5b6676;
+  --line: #d9dee6;
+  --soft: #f4f6f9;
+  --accent: #1f5fa8;
+  --accent-soft: #e8f0fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #eef1f5;
+}
+
+body {
+  max-width: 980px;
+  margin: 2.5rem auto;
+  padding: 3rem 4rem 4rem;
+  background: #ffffff;
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 12px 32px rgba(15, 23, 42, 0.06);
+  border-radius: 6px;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: #111827;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 2.05rem;
+  margin: 0 0 0.6rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 3px solid var(--accent);
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin: 2.8rem 0 1rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 1.18rem;
+  margin: 2rem 0 0.75rem;
+  color: var(--accent);
+}
+
+p {
+  margin: 0.7rem 0;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+strong {
+  color: #0f172a;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 2rem 0;
+}
+
+/* Tables ---------------------------------------------------------------- */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0 1.6rem;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+thead th {
+  background: var(--accent-soft);
+  color: #143d6b;
+  font-weight: 700;
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 2px solid var(--accent);
+  white-space: nowrap;
+}
+
+tbody td,
+tbody th {
+  padding: 0.45rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #fafbfc;
+}
+
+tbody tr:hover {
+  background: var(--accent-soft);
+}
+
+caption {
+  caption-side: top;
+  text-align: left;
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding-bottom: 0.4rem;
+}
+
+/* Figures --------------------------------------------------------------- */
+
+figure {
+  margin: 1.8rem 0;
+  text-align: center;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #ffffff;
+}
+
+figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+/* Images embedded by pandoc as <p><img ...></p> followed by an italic
+   caption paragraph: keep the image centred and the caption readable. */
+p > img:only-child {
+  display: block;
+  margin: 0 auto;
+}
+
+p > img:only-child + em,
+em {
+  color: var(--muted);
+}
+
+/* Code ------------------------------------------------------------------ */
+
+code {
+  font-family: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.86em;
+  background: var(--soft);
+  padding: 0.12em 0.35em;
+  border-radius: 3px;
+  color: #0b3a6f;
+}
+
+pre {
+  background: #171e29;
+  color: #e6edf3;
+  padding: 1rem 1.2rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  margin: 1rem 0 1.4rem;
+}
+
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+}
+
+blockquote {
+  margin: 1rem 0;
+  padding: 0.4rem 1rem;
+  border-left: 4px solid var(--accent);
+  background: var(--soft);
+  color: var(--muted);
+}
+
+ul,
+ol {
+  padding-left: 1.5rem;
+}
+
+li {
+  margin: 0.28rem 0;
+}
+
+/* Print ----------------------------------------------------------------- */
+
+@media print {
+  html {
+    background: #ffffff;
+  }
+
+  body {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    font-size: 10.5pt;
+  }
+
+  h2,
+  h3 {
+    page-break-after: avoid;
+  }
+
+  img,
+  table,
+  pre {
+    page-break-inside: avoid;
+  }
+
+  thead th {
+    background: #e8f0fa !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+@media (max-width: 720px) {
+  body {
+    margin: 0;
+    padding: 1.4rem 1.1rem;
+    border-radius: 0;
+    font-size: 15px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  h1 {
+    font-size: 1.55rem;
+  }
+}
